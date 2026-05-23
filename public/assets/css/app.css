@@ -1,0 +1,1017 @@
+/* ============================================================
+   EventSphere — app.css
+   Filosofia Glassmorphism e Sovrapposizione traslucida ispirata ad Apple
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ---------------- Design Tokens --------------------------------- */
+:root {
+    --bg-base: #050508;
+    --bg-2: #0a0a0f;
+    --border: rgba(255, 255, 255, 0.06);
+    --border-top: rgba(255, 255, 255, 0.12);
+    /* Riflessi */
+    --border-focus: rgba(10, 132, 255, 0.7);
+
+    --accent: rgba(10, 132, 255, 0.9);
+    --accent-glow: rgba(10, 132, 255, 0.3);
+
+    --surface: rgba(24, 24, 28, 0.4);
+    --surface-hover: rgba(35, 35, 40, 0.55);
+
+    --text: #f5f5f7;
+    --text-2: rgba(235, 235, 245, 0.8);
+    --muted: rgba(235, 235, 245, 0.65);
+
+    --ok: rgba(48, 209, 88, 0.9);
+    --warn: rgba(255, 159, 10, 0.9);
+    --err: rgba(255, 69, 58, 0.9);
+
+    --radius-sm: 10px;
+    --radius: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.3);
+
+    --transition: 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+}
+
+/* --------------- Reset & Base ------------------------------ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    /* Ambiente di sfondo con bagliori di luce dietro il vetro */
+    background:
+        radial-gradient(circle at 10% 20%, rgba(10, 132, 255, 0.08), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(94, 92, 230, 0.08), transparent 40%),
+        var(--bg-base);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.rounded-circle {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    align-items: center;
+    justify-content: center;
+}
+
+.text-accent {
+    color: var(--accent) !important;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: #5aaaff;
+}
+
+/* ------- Utility per Pannelli di Vetro ----------------------------- */
+.glass-panel {
+    background: var(--surface);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid var(--border);
+    border-top: 1px solid var(--border-top);
+    /* Illuminazione del bordo superiore */
+    box-shadow: var(--shadow);
+}
+
+/* -------- Barra di Navigazione ---------------------------- */
+.es-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: rgba(10, 10, 12, 0.5);
+    backdrop-filter: blur(35px) saturate(150%);
+    -webkit-backdrop-filter: blur(35px) saturate(150%);
+    border-bottom: 1px solid var(--border-top);
+    padding: 1.1rem 0;
+    transition: background var(--transition);
+}
+
+.es-nav__logo {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+}
+
+.es-nav__logo span {
+    color: var(--accent);
+    opacity: 0.9;
+}
+
+.es-nav__logo:hover {
+    opacity: 0.8;
+}
+
+.es-nav__links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.es-nav__link {
+    color: var(--text-2);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.es-nav__link:hover {
+    color: var(--text);
+}
+
+.es-nav__greeting {
+    font-size: 0.9rem;
+    color: var(--text-2);
+    padding-right: 0.75rem;
+    border-right: 1px solid var(--border);
+}
+
+/* ---------- Foto di Profilo & Badges -------------------------- */
+.avatar-container {
+    position: relative;
+    display: inline-block;
+}
+
+.avatar-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-top);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow var(--transition);
+}
+
+.avatar-img:hover {
+    transform: scale(1.12);
+    box-shadow: var(--shadow-soft);
+}
+
+.avatar-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-top);
+    color: var(--text);
+    font-size: 0.65rem;
+    font-weight: 800;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: var(--shadow-soft);
+}
+
+.avatar-badge.admin {
+    background: rgba(255, 69, 58, 0.8);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.avatar-badge.business {
+    background: rgba(10, 132, 255, 0.8);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-top);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 1rem;
+}
+
+.avatar-large-container {
+    position: relative;
+    display: inline-block;
+}
+
+.avatar-large-badge {
+    position: absolute;
+    bottom: 0px;
+    right: 5px;
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+}
+
+/* --------- Pulsanti (Focalizzazione traslucida) -------------------------------- */
+.es-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.4rem;
+    border-radius: 99px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), background var(--transition), border var(--transition), box-shadow var(--transition);
+    white-space: nowrap;
+}
+
+.es-btn:active {
+    transform: scale(0.95);
+}
+
+.auth-form .es-btn {
+    margin-top: 1.5rem !important;
+}
+
+.es-btn--primary {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    /* Bordo di vetro */
+    box-shadow: 0 4px 15px rgba(10, 132, 255, 0.2);
+}
+
+.es-btn--primary:hover {
+    background: rgba(10, 132, 255, 1);
+    box-shadow: var(--shadow-glow);
+}
+
+.es-btn--ghost {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.es-btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--border-top);
+}
+
+.es-btn--danger {
+    background: rgba(255, 69, 58, 0.15);
+    color: #ff5b52;
+    border: 1px solid rgba(255, 69, 58, 0.3);
+}
+
+.es-btn--danger:hover {
+    background: rgba(255, 69, 58, 0.3);
+    border-color: rgba(255, 69, 58, 0.5);
+}
+
+.es-btn--full {
+    width: 100%;
+}
+
+.es-btn--sm {
+    padding: 0.45rem 1rem;
+    font-size: 0.85rem;
+}
+
+.es-btn--lg {
+    padding: 0.85rem 2.2rem;
+    font-size: 1.05rem;
+}
+
+/* ----- Messaggi Flash (Vetro Fluttuante) ------------------- */
+.es-flash {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    background: rgba(20, 20, 25, 0.6);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--border-top);
+    box-shadow: var(--shadow);
+    animation: slideDownFade 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.es-flash--success {
+    color: #34e065;
+    border-color: rgba(48, 209, 88, 0.3);
+    background: rgba(48, 209, 88, 0.1);
+}
+
+.es-flash--error {
+    color: #ff5b52;
+    border-color: rgba(255, 69, 58, 0.3);
+    background: rgba(255, 69, 58, 0.1);
+}
+
+.es-flash--info {
+    color: #5aaaff;
+    border-color: rgba(10, 132, 255, 0.3);
+    background: rgba(10, 132, 255, 0.1);
+}
+
+.es-flash__close {
+    margin-left: auto;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition);
+    backdrop-filter: blur(10px);
+}
+
+.es-flash__close:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ------ Elementi dei Form (segmento di scelta) ---------------------------- */
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-2);
+    margin-bottom: 0.4rem;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.es-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 0.95rem;
+    transition: all var(--transition);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+select.es-input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23a0a0ab'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 16px 12px;
+    padding-right: 2.8rem;
+    cursor: pointer;
+}
+
+select.es-input option {
+    background-color: #1c1c1e;
+    color: #ffffff;
+    font-size: 0.95rem;
+    padding: 0.5rem;
+}
+
+.es-input:focus {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.input-icon {
+    position: absolute;
+    left: 1.1rem;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.input-wrapper .es-input {
+    padding-left: 3rem;
+    padding-right: 2.8rem;
+}
+
+.es-input::placeholder {
+    color: var(--muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.toggle-pw {
+    position: absolute;
+    right: 1rem;
+    background: transparent !important;
+    border: none !important;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0.25rem;
+    transition: color var(--transition);
+    box-shadow: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggle-pw:hover,
+.toggle-pw:focus {
+    color: var(--text);
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* --------- Scelta del Ruolo ------------------- */
+.role-toggle {
+    display: flex;
+    gap: 0.25rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 1.5rem;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.role-btn {
+    flex: 1;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all var(--transition);
+}
+
+.role-btn.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* -------------- Carte di Autenticazione --------------------- */
+.auth-container {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+}
+
+.auth-card {
+    background: rgba(18, 18, 22, 0.55);
+    backdrop-filter: blur(40px) saturate(160%);
+    -webkit-backdrop-filter: blur(40px) saturate(160%);
+    border: 1px solid var(--border);
+    border-top: 1px solid var(--border-top);
+    /* Bordo di riflesso */
+    border-radius: var(--radius-xl);
+    padding: 3.5rem 2.8rem;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: var(--shadow);
+    transition: transform var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Bagliore interno soffuso */
+.auth-card::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05), transparent 70%);
+    pointer-events: none;
+}
+
+.auth-card__title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* ------------ Homepage Hero --------------------------------------- */
+.hero {
+    padding: 8rem 0 6rem;
+    text-align: center;
+    position: relative;
+    background: radial-gradient(circle at center top, rgba(10, 132, 255, 0.12) 0%, var(--bg-base) 70%);
+}
+
+.hero__title {
+    font-size: clamp(2.5rem, 6vw, 4.8rem);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero__title--accent {
+    background: linear-gradient(90deg, #0a84ff, #8a2be2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 4px 30px rgba(10, 132, 255, 0.2);
+    /* Bagliore ottico */
+}
+
+/* Carte per dettagli (Vetro opaco) */
+.feature-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s, background 0.4s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Dashboard & Carte Universali ────────────────────────── */
+/* L'intera Dashboard è unificata in strati traslucidi */
+
+.stat-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-card__icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+    color: var(--accent);
+}
+
+.stat-card__value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text);
+}
+
+.stat-card__label {
+    color: var(--text-2);
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+    font-weight: 500;
+}
+
+.admin-action-card {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.admin-action-card i:first-child {
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.customer-ticket-card {
+    padding: 1.25rem 1.5rem;
+}
+
+.stat-card,
+.admin-action-card,
+.customer-ticket-card,
+.list-group-item,
+.card {
+    background: rgba(24, 24, 28, 0.4) !important;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--border) !important;
+    border-top: 1px solid var(--border-top) !important;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    color: var(--text);
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.stat-card:hover,
+.admin-action-card:hover,
+.customer-ticket-card:hover,
+.event-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    background: rgba(35, 35, 45, 0.5) !important;
+    box-shadow: var(--shadow);
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ── Suovrapposizione per carte evento personalizzate ── */
+.event-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.event-card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    opacity: 0.8;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.event-card:hover .event-card-bg {
+    transform: scale(1.06);
+}
+
+.event-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(24, 24, 28, 0.1) 0%, rgba(24, 24, 28, 0.85) 50%, rgba(24, 24, 28, 1) 90%);
+    z-index: 1;
+}
+
+.event-card-content {
+    position: relative;
+    z-index: 2;
+    flex-grow: 1;
+}
+
+
+.customer-ticket-card h3,
+.customer-ticket-card h5 {
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.customer-ticket-card p,
+.customer-ticket-card .text-muted,
+.text-muted,
+.text-light {
+    color: #d0d0d8 !important;
+}
+
+/* Tabelle nella Dashboard */
+.table {
+    color: var(--text-2);
+}
+
+.table-dark,
+.table-responsive {
+    background: transparent !important;
+}
+
+.table th,
+.table td {
+    border-bottom: 1px solid var(--border);
+    padding: 1rem;
+    vertical-align: middle;
+    background: transparent;
+}
+
+.table thead th {
+    border-bottom: 2px solid var(--border-top);
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+.table tbody tr {
+    transition: background var(--transition);
+    border-radius: var(--radius-sm);
+}
+
+.table tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.dashboard-hero {
+    background: transparent;
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 0;
+    position: relative;
+}
+
+
+.dashboard-hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -50px;
+    left: 10%;
+    width: 400px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(10, 132, 255, 0.1), transparent 70%);
+    border-radius: 50%;
+}
+
+.dashboard-hero--business::before {
+    background: radial-gradient(circle, rgba(94, 92, 230, 0.15), transparent 70%);
+}
+
+.dashboard-hero--admin::before {
+    background: radial-gradient(circle, rgba(255, 69, 58, 0.1), transparent 70%);
+}
+
+.dashboard-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #fff;
+}
+
+.vue-placeholder {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-xl);
+    padding: 4rem 2rem;
+    color: var(--muted);
+}
+
+/* ------ Menu Impostazioni ---------------------------------- */
+.settings-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+.settings-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    color: var(--text-2);
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    text-decoration: none;
+}
+
+.settings-menu-link i {
+    font-size: 1.2rem;
+    color: var(--accent);
+    transition: transform 0.3s ease;
+}
+
+.settings-menu-link.danger i {
+    color: var(--err);
+}
+
+.settings-menu-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transform: translateX(4px);
+    box-shadow: var(--shadow-soft);
+}
+
+.settings-menu-link:hover i {
+    transform: scale(1.15);
+}
+
+/* ----- Sovrapposizioni e Modali ----------------------------------------- */
+.modal-content {
+    background: rgba(20, 20, 25, 0.7);
+    backdrop-filter: blur(40px) saturate(200%);
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
+    border: 1px solid var(--border);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border);
+}
+
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* ── Animazioni ──────────────────────────────────────────── */
+@keyframes slideDownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.spin {
+    display: inline-block;
+    animation: spin-anim 1s linear infinite;
+}
+
+@keyframes spin-anim {
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Footer */
+.es-footer {
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+
+/* ----------- Gestione della responsività  ------------*/
+
+@media (max-width: 768px) {
+    .auth-card {
+        padding: 2.5rem 1.5rem;
+        border-radius: var(--radius-lg);
+    }
+
+    .hero {
+        padding: 5rem 0 3rem;
+    }
+
+    .hero__title {
+        font-size: clamp(2rem, 8vw, 3rem);
+        letter-spacing: -1px;
+    }
+
+    .stat-card {
+        padding: 1.5rem 1rem !important;
+    }
+
+    /* Chiusura della Barra di Navigazione */
+    .es-nav__links {
+        gap: 1rem;
+        background: rgba(20, 20, 25, 0.85);
+        /* Sfondo più scuro per dispositivi mobile sotto la barra di navigazione */
+        padding: 1rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+    }
+
+    .es-nav__link {
+        width: 100%;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .es-nav__link:last-child {
+        border-bottom: none;
+    }
+
+    /* Pié di pagina centrato */
+    .es-footer {
+        padding: 2rem 0;
+    }
+}
+
+/* ── Sovrascritture interattive ── */
+.event-card-hover {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease !important;
+    cursor: pointer;
+}
+
+.event-card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(10, 132, 255, 0.3) !important;
+}
+
+.event-card-hover:hover .event-card-bg {
+    transform: scale(1.08);
+    /* leggero zoom ottico sullo sfondo */
+}
+
+.es-btn-animate {
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease, background 0.2s !important;
+}
+
+.es-btn-animate:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(10, 132, 255, 0.4) !important;
+}
+
+/* ------------ Gestione della quantità di biglietti ----------------------------------- */
+input[type="number"].es-qty-input::-webkit-outer-spin-button,
+input[type="number"].es-qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+input[type="number"].es-qty-input {
+    -moz-appearance: textfield;
+    appearance: textfield;
+    box-shadow: none;
+    width: 60px;
+}
+
+.es-qty-container {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    max-width: 220px;
+}
+
+.es-qty-btn {
+    width: 45px;
+    height: 45px;
+}
+
+.es-qty-btn-decrease {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.es-qty-btn-decrease:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.es-qty-btn-increase {
+    background: rgba(10, 132, 255, 0.2);
+    border: 1px solid rgba(10, 132, 255, 0.5);
+}
+
+.es-qty-btn-increase:hover {
+    background: rgba(10, 132, 255, 0.8) !important;
+}

@@ -1,0 +1,57 @@
+services:
+  public:
+    build:
+      context: .
+      dockerfile: public/Dockerfile
+    container_name: eventsphere-public
+    ports:
+      - "${APP_PORT:-8000}:80"
+    depends_on:
+      backend:
+        condition: service_started
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/var/www/html
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: eventsphere-backend
+    command: sh -c "composer install && php-fpm"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASS}
+      - APP_ENV=${APP_ENV:-development}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/var/www/html
+
+  db:
+    image: postgres:${DB_VERSION:-18}-alpine
+    container_name: eventsphere-db
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASS}
+      - POSTGRES_DB=${DB_NAME}
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    ports:
+      - "${DB_PORT_HOST:-5432}:5432"
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/1-init.sql
+      - backend-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  backend-db-data:

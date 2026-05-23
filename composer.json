@@ -1,0 +1,8 @@
+{
+    "name": "eventsphere/app",
+    "description": "EventSphere Application",
+    "require": {
+        "php": ">=8.0",
+        "tecnickcom/tcpdf": "^6.6"
+    }
+}
